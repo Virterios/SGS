@@ -1,0 +1,502 @@
+.booking-page {
+  min-height: 100vh;
+  background-color: #1B2533;
+  padding: 20px;
+}
+
+.booking-header {
+  background-color: #E5E7EB;
+  padding: 20px 0;
+  margin: -20px -20px 30px -20px;
+  text-align: center;
+}
+
+.booking-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1B2533;
+  letter-spacing: 1px;
+}
+
+.booking-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Progress Bar */
+.progress-bar {
+  margin-bottom: 40px;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.progress-steps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #e0e0e0;
+  z-index: 1;
+}
+
+.progress-step {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.progress-step.active {
+  background: #374151;
+  color: white;
+}
+
+.progress-step.completed {
+  background: #4caf50;
+  color: white;
+}
+
+/* Step Content */
+.step-content {
+  text-align: center;
+}
+
+.step-content h2 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.selected-date,
+.selected-info {
+  color: #374151;
+  font-weight: 500;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+/* Calendar Styles */
+.calendar-container {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+  text-transform: capitalize;
+}
+
+.nav-btn {
+  background: #374151;
+  border: none;
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: #4B5563;
+  transform: scale(1.1);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.weekday {
+  padding: 10px;
+  text-align: center;
+  font-weight: 600;
+  color: #666;
+  font-size: 14px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.calendar-day.empty {
+  cursor: default;
+}
+
+.calendar-day.available {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.calendar-day.available:hover {
+  background: #374151;
+  color: white;
+  transform: scale(1.1);
+}
+
+.calendar-day.disabled {
+  background: #f0f0f0;
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.calendar-day.selected {
+  background: #374151;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Time Slots */
+.times-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.time-slot {
+  padding: 15px 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.time-slot.available:hover {
+  border-color: #374151;
+  background: #f3f4f6;
+  transform: translateY(-2px);
+}
+
+.time-slot.occupied {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+  border-color: #ddd;
+}
+
+.time-slot.selected {
+  background: #374151;
+  color: white;
+  border-color: #374151;
+  transform: translateY(-2px);
+}
+
+/* Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.service-option {
+  padding: 25px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.service-option:hover {
+  border-color: #374151;
+  background: #f3f4f6;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(55, 65, 81, 0.15);
+}
+
+.service-option.selected {
+  border-color: #374151;
+  background: #374151;
+  color: white;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(55, 65, 81, 0.3);
+}
+
+.service-option h3 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.service-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4caf50;
+  margin: 10px 0;
+}
+
+.service-option.selected .service-price {
+  color: #a8ff8a;
+}
+
+.service-duration {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0 0 0;
+}
+
+.service-option.selected .service-duration {
+  color: #e0e0e0;
+}
+
+/* Booking Summary */
+.booking-summary {
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+  border: 1px solid #d1d5db;
+}
+
+.booking-summary h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 18px;
+  text-align: center;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.summary-item span:first-child {
+  color: #666;
+}
+
+.summary-item span:last-child {
+  color: #333;
+  font-weight: 500;
+}
+
+/* Client Form */
+.client-form {
+  text-align: left;
+}
+
+.client-form h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #374151;
+  background: #f3f4f6;
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 15px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.confirm-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Step Navigation */
+.step-navigation {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.prev-btn {
+  background: #f5f5f5;
+  border: 2px solid #e0e0e0;
+  color: #666;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.prev-btn:hover {
+  background: #e0e0e0;
+  border-color: #ccc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .booking-page {
+    padding: 10px;
+  }
+  
+  .booking-container {
+    padding: 20px;
+  }
+  
+  .booking-header h1 {
+    font-size: 24px;
+  }
+  
+  .progress-steps {
+    gap: 15px;
+  }
+  
+  .progress-step {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+  
+  .times-grid {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 10px;
+  }
+  
+  .time-slot {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .service-option {
+    padding: 20px;
+  }
+  
+  .calendar-container {
+    max-width: 100%;
+  }
+  
+  .calendar-day {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .step-content h2 {
+    font-size: 20px;
+  }
+  
+  .times-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .progress-steps {
+    gap: 10px;
+  }
+  
+  .progress-step {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+}
